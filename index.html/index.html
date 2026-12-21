@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MODELS ON SCREEN — 模特兒與日本BL劇代表作圖鑑</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#111111',
+            canvas: '#FFFFFF',
+            gallery: '#F4F4F4',
+            mist: '#888888',
+            subtle: '#E2E2E2'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+            jp: ['"Noto Sans JP"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Noto Sans TC"', '"Noto Sans JP"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 全站自訂鼠標：邊框黑、裡面白的星星 */
+    * {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z' fill='%23FFFFFF' stroke='%23111111' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 12 12, auto;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      font-family: 'IBM Plex Mono', 'Noto Sans TC', 'Noto Sans JP', monospace;
+      -webkit-font-smoothing: antialiased;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      overflow-x: hidden;
+    }
+
+    /* 點擊散開的小星星粒子 */
+    .click-star {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      will-change: transform, opacity;
+      animation: starBurst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes starBurst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translate(0, 0) scale(0.9) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.25) rotate(var(--rot));
+      }
+    }
+
+    /* ================= 第一區：開場主視覺 (粗體 MNN ARCHIVE + 持續旋轉 3D 水平膠捲) ================= */
+    .hero-section {
+      position: relative;
+      min-height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E2E2;
+      overflow: hidden;
+    }
+
+    .hero-title-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-giant-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(4.2rem, 15.5vw, 15rem);
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      color: #111111;
+      text-align: center;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .hero-carousel-viewport {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      margin: auto 0;
+    }
+
+    /* 持續旋轉不停 */
+    .hero-cylinder {
+      position: relative;
+      width: 160px;
+      height: 215px;
+      transform-style: preserve-3d;
+      animation: cylinderSpin 28s linear infinite;
+    }
+
+    @keyframes cylinderSpin {
+      from { transform: rotateX(-6deg) rotateY(0deg); }
+      to { transform: rotateX(-6deg) rotateY(-360deg); }
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 17, 17, 0.16);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      backface-visibility: visible;
+      transition: border-color 0.3s ease;
+    }
+
+    .hero-slide:hover {
+      border-color: #111111;
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: contrast(1.03);
+    }
+
+    /* ================= 第二區：中央去背人像舞台 + 加深雙層棚拍陰影 ================= */
+    .stage-media {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBFBFB 55%, #EFEFEF 82%, #DFDFDF 100%);
+    }
+
+    .stage-media img {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 12px 16px rgba(17, 17, 17, 0.12));
+      transition: opacity 0.35s ease;
+    }
+
+    /* 外層柔和擴散大影 */
+    .stage-shadow-wide {
+      position: absolute;
+      bottom: 2.5%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68%;
+      height: 30px;
+      border-radius: 9999px !important;
+      background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.24) 0%, rgba(17, 17, 17, 0.09) 50%, rgba(17, 17, 17, 0) 78%);
+      filter: blur(8px);
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    /* 內層深色腳底接觸黑影 */
+    .stage-shadow-core {
+      position: absolute;
+      bottom: 3.2%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40%;
+      height: 12px;
+      border-radius: 9999px !important;
+      background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.48) 0%, rgba(17, 17, 17, 0.18) 55%, rgba(17, 17, 17, 0) 80%);
+      filter: blur(3px);
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    /* 第 2~5 張非去背照片改用滿版裁切，隱藏棚拍陰影 */
+    .stage-media.cover-mode {
+      background: #F4F4F4;
+    }
+    .stage-media.cover-mode img {
+      object-fit: cover;
+      object-position: center top;
+      filter: none;
+    }
+    .stage-media.cover-mode .stage-shadow-wide,
+    .stage-media.cover-mode .stage-shadow-core {
+      opacity: 0;
+    }
+
+    /* 直排縮圖 */
+    .thumb-btn {
+      width: 44px;
+      height: 58px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      opacity: 0.4;
+      transition: all 0.25s ease;
+      background-color: #F4F4F4;
+    }
+    .thumb-btn:hover,
+    .thumb-btn.active {
+      opacity: 1;
+      border-color: #111111;
+    }
+
+    /* 右欄模特兒索引列 */
+    .model-index-btn {
+      width: 100%;
+      text-align: left;
+      padding: 7px 0;
+      border-bottom: 1px solid #EAEAEA;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #888888;
+      transition: all 0.2s ease;
+    }
+    .model-index-btn:hover,
+    .model-index-btn.active {
+      color: #111111;
+      border-bottom-color: #111111;
+    }
+
+    /* ================= 第三區：環形旋轉畫廊 (★ 激推し 5 部去背新圖，透明無框黑白 → 彩色) ================= */
+    .orbit-section {
+      background-color: #F4F4F4;
+      border-top: 1px solid #E2E2E2;
+      border-bottom: 1px solid #E2E2E2;
+      overflow: hidden;
+    }
+
+    .orbit-stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      height: 520px;
+      margin: 0 auto;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      animation: orbitSpin 36s linear infinite;
+    }
+
+    .orbit-stage:hover .orbit-ring {
+      animation-play-state: paused;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .orbit-item-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 165px;
+      height: 165px;
+      margin-left: -82.5px;
+      margin-top: -82.5px;
+    }
+
+    .orbit-card {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: none;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: orbitCounterSpin 36s linear infinite;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .orbit-stage:hover .orbit-card {
+      animation-play-state: paused;
+    }
+
+    @keyframes orbitCounterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    .orbit-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      filter: grayscale(100%) contrast(1.05) drop-shadow(0 6px 10px rgba(17, 17, 17, 0.12));
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+
+    .orbit-card:hover {
+      z-index: 30;
+    }
+
+    .orbit-card:hover img {
+      filter: grayscale(0%) contrast(1) drop-shadow(0 12px 20px rgba(17, 17, 17, 0.22));
+      transform: scale(1.1);
+    }
+
+    /* ================= 第四區：極簡方格紙畫布 (點選有興趣的模特兒) ================= */
+    .graph-grid-bg {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .pick-model-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 18px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pick-model-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .pick-figure {
+      position: relative;
+      width: 132px;
+      height: 190px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .pick-figure img {
+      position: relative;
+      z-index: 2;
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      filter: grayscale(100%) opacity(0.72);
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+
+    .pick-base {
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%) skewX(-24deg);
+      width: 96px;
+      height: 18px;
+      border-radius: 9999px !important;
+      background-color: rgba(17, 17, 17, 0.14);
+      z-index: 1;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pick-model-card:hover .pick-figure img {
+      filter: grayscale(35%) opacity(0.95);
+    }
+
+    .pick-model-card.is-saved .pick-figure img {
+      filter: grayscale(0%) opacity(1);
+    }
+
+    .pick-model-card.is-saved .pick-base {
+      background-color: #111111;
+      transform: translateX(-50%) skewX(0deg) scale(1.1);
+      height: 20px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 頂部極簡導覽列 (MODELS ON SCREEN) ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-subtle">
+    <div class="max-w-[1440px] mx-auto px-5 md:px-10 h-14 flex items-center justify-between text-[11px] uppercase tracking-[0.14em]">
+      <div class="flex items-center gap-6">
+        <span class="inline-block w-3 h-3 bg-ink"></span>
+        <a href="#showcase" class="hover:opacity-50 transition-opacity">PROFILE</a>
+        <a href="#orbit-gallery" class="hover:opacity-50 transition-opacity hidden sm:inline">★ 激推し</a>
+        <a href="#interested-grid" class="hover:opacity-50 transition-opacity hidden md:inline">PICK</a>
+      </div>
+
+      <a href="#hero" class="text-center leading-tight">
+        <span class="block font-medium tracking-[0.22em] text-xs md:text-sm text-ink">MODELS ON SCREEN</span>
+        <span class="block font-sans text-[9px] tracking-[0.16em] text-mist mt-0.5">模特兒與日本BL劇代表作圖鑑</span>
+      </a>
+
+      <div class="flex items-center gap-5">
+        <button onclick="openSavedDrawer()" class="hover:opacity-50 transition-opacity">
+          SAVED (<span id="nav-saved-count">0</span>)
+        </button>
+        <a href="#diagnosis" class="hover:opacity-50 transition-opacity hidden sm:inline">DIAGNOSIS</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 區 01：開場主視覺 (粗體 MNN ARCHIVE + 持續旋轉 3D 水平膠捲) ================= -->
+  <section id="hero" class="hero-section px-6 md:px-10 py-10">
+    <!-- 背景超大粗體襯線字體 -->
+    <div class="hero-title-layer">
+      <div class="hero-giant-text">MNN ARCHIVE</div>
+    </div>
+
+    <!-- 中央 3D 水平旋轉 9 張 -3 劇照膠捲（一直轉不停） -->
+    <div class="hero-carousel-viewport">
+      <div id="hero-cylinder" class="hero-cylinder"></div>
+    </div>
+
+    <!-- 底部左右極簡小字 -->
+    <div class="relative z-10 max-w-[1440px] w-full mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 text-[10px] tracking-[0.14em] uppercase">
+      <p class="text-mist leading-relaxed max-w-xs">
+        MEN'S NON-NO EXCLUSIVE MODELS.<br>
+        JAPANESE BL DRAMA ARCHIVE 2026.<br>
+        <span class="font-sans text-[10px] tracking-[0.08em]">模特兒與日本BL劇代表作圖鑑</span>
+      </p>
+      <a href="#showcase" class="text-ink border-b border-ink pb-0.5 hover:opacity-50 transition-opacity">
+        SCROLL TO EXPLORE ↓
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 區 02：ZARA 三欄式模特兒檔案 ================= -->
+  <main id="showcase" class="max-w-[1440px] mx-auto px-5 md:px-10 pt-14 pb-20 md:pt-16 md:pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-start">
+
+      <!-- 【左欄 (3 欄)：極簡成分表式劇集資訊】 -->
+      <div class="lg:col-span-3 order-2 lg:order-1 lg:pr-6 lg:pt-24 text-[11px] leading-[1.9] tracking-[0.04em]">
+        <p class="uppercase font-medium tracking-[0.14em] mb-4">
+          PROFILE, STORY &amp; CAST
+        </p>
+
+        <div class="mb-5">
+          <p class="uppercase text-mist text-[10px] mb-1">DRAMA / 出演作品</p>
+          <p id="left-drama-jp" class="font-jp text-xs text-ink font-medium"></p>
+          <p id="left-drama-zh" class="text-mist"></p>
+        </div>
+
+        <div class="mb-5">
+          <p class="uppercase text-mist text-[10px] mb-1">SYNOPSIS / 劇情簡介</p>
+          <p id="left-summary" class="text-ink/85 leading-[1.85]"></p>
+        </div>
+
+        <div class="space-y-3 border-t border-subtle pt-4">
+          <div>
+            <p class="uppercase text-mist text-[10px]">ROLE / 飾演角色</p>
+            <p id="left-role" class="text-ink"></p>
+          </div>
+          <div>
+            <p class="uppercase text-mist text-[10px]">CP TYPE / 類型</p>
+            <p id="left-cp" class="text-ink"></p>
+          </div>
+          <div>
+            <p class="uppercase text-mist text-[10px]">BROADCAST / 放送</p>
+            <p id="left-year" class="text-ink"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【中欄 (6 欄)：加深雙層棚拍陰影去背公式照 + 直排 5 張縮圖】 -->
+      <div class="lg:col-span-6 order-1 lg:order-2 flex items-start justify-center gap-4 md:gap-6">
+        <div class="flex-1 max-w-[440px]">
+          <div id="stage-media" class="stage-media">
+            <img id="stage-front-img" alt="Model">
+            <div class="stage-shadow-wide"></div>
+            <div class="stage-shadow-core"></div>
+          </div>
+          <div class="flex justify-between items-center mt-3 text-[10px] text-mist uppercase tracking-[0.12em]">
+            <span id="stage-photo-label">01 / OFFICIAL</span>
+            <span id="stage-index-label">NO. 01 / 09</span>
+          </div>
+        </div>
+
+        <!-- 直排 5 張縮圖列 -->
+        <div class="flex flex-col gap-2.5 pl-3 border-l border-subtle shrink-0 pt-1">
+          <div id="vertical-thumbs" class="flex flex-col gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 【右欄 (3 欄)：姓名、激推標籤、切換選單、感興趣按鈕】 -->
+      <div class="lg:col-span-3 order-3 lg:pl-6 lg:pt-14">
+        <div class="mb-5">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h1 id="right-name-jp" class="font-jp text-lg font-medium tracking-[0.06em] text-ink"></h1>
+            <span id="right-pick-badge" class="hidden border border-ink px-2 py-0.5 text-[10px] tracking-[0.1em] text-ink shrink-0">
+              ★ 激推し
+            </span>
+          </div>
+          <p id="right-name-en" class="text-[11px] text-mist uppercase tracking-[0.16em]"></p>
+        </div>
+
+        <button id="stage-save-btn" onclick="toggleCurrentSave()" class="w-full border border-ink py-2.5 text-[11px] uppercase tracking-[0.14em] mb-5 transition-colors">
+          + INTERESTED / 感興趣
+        </button>
+
+        <div class="border-t border-ink mb-5">
+          <div id="model-index-list" class="max-h-[240px] overflow-y-auto no-scrollbar"></div>
+        </div>
+
+        <button onclick="openTrailerModal()" class="w-full border border-ink bg-white hover:bg-ink hover:text-white py-3 text-[11px] uppercase tracking-[0.18em] transition-colors mb-3">
+          予告編を見る / WATCH TRAILER
+        </button>
+        <div class="flex justify-between text-[10px] text-mist uppercase tracking-[0.1em]">
+          <button onclick="prevModel()" class="hover:text-ink transition-colors">← PREV</button>
+          <button onclick="nextModel()" class="hover:text-ink transition-colors">NEXT →</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= 區 03：環形旋轉畫廊 (★ 激推し 5 部去背新圖｜透明無框黑白 → 彩色) ================= -->
+  <section id="orbit-gallery" class="orbit-section py-16 md:py-24">
+    <div class="max-w-[1440px] mx-auto px-5 md:px-10">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 mb-6">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.2em] text-mist mb-1">
+            NO. 20261220 &nbsp; / &nbsp; ORBIT ARCHIVE
+          </p>
+          <h2 class="text-base md:text-lg font-medium tracking-[0.14em] uppercase text-ink">
+            ★ 激推し BL DRAMA (05)
+          </h2>
+        </div>
+
+        <div id="orbit-hover-info" class="text-left sm:text-right min-h-[36px]">
+          <p class="text-[10px] text-mist uppercase tracking-[0.14em]">Hover for color / Click to view</p>
+          <p class="font-jp text-xs text-ink mt-0.5">—</p>
+        </div>
+      </div>
+
+      <div class="orbit-stage flex items-center justify-center">
+        <div id="orbit-ring" class="orbit-ring"></div>
+
+        <button onclick="openSavedDrawer()" class="relative z-20 bg-white/95 border border-ink w-40 h-40 flex flex-col items-center justify-center text-center p-4 hover:bg-ink hover:text-white transition-colors group">
+          <span class="text-xs tracking-[0.16em] font-medium mb-1">★ 激推し</span>
+          <span class="text-[10px] tracking-[0.18em] text-mist group-hover:text-white/70 uppercase mb-3">TOP PICK 05</span>
+          <span class="text-[11px] tracking-[0.14em] border-t border-subtle group-hover:border-white/30 pt-2.5 w-full">
+            SAVED <strong id="orbit-saved-count">0</strong> / 9
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 區 04：方格紙畫布（點選有興趣的模特兒） ================= -->
+  <section id="interested-grid" class="graph-grid-bg border-b border-subtle py-20 md:py-24">
+    <div class="max-w-[1200px] mx-auto px-6 md:px-10">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-14">
+        <div>
+          <h2 class="font-sans text-xl md:text-2xl font-medium tracking-[0.06em] text-ink">
+            + INTERESTED / 感興趣
+          </h2>
+          <p class="font-jp text-[11px] text-mist tracking-[0.12em] mt-1">
+            気になるモデルをクリックしてリストに追加（點擊模特兒即可收藏並亮起極墨黑標記）
+          </p>
+        </div>
+        <button onclick="openSavedDrawer()" class="border border-ink bg-white px-4 py-2 text-[11px] uppercase tracking-[0.14em] hover:bg-ink hover:text-white transition-colors">
+          查看我的清單 (<span id="grid-saved-count">0</span>)
+        </button>
+      </div>
+
+      <div id="pick-models-canvas" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-x-8 gap-y-16 items-end"></div>
+    </div>
+  </section>
+
+  <!-- ================= 區 05：5 題極簡 CP 類型診斷測驗 (大字中文＋小字日文) ================= -->
+  <section id="diagnosis" class="bg-white py-20 md:py-28">
+    <div class="max-w-xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="font-sans text-2xl md:text-3xl font-medium tracking-[0.08em] text-ink">
+          CP 類型診斷測驗
+        </h2>
+        <p class="font-jp text-[11px] text-mist tracking-[0.18em] mt-2">
+          あなたに合う、BLドラマ診断
+        </p>
+      </div>
+
+      <div id="quiz-box" class="border border-ink p-8 md:p-10 bg-white">
+        <p id="quiz-step" class="text-[10px] uppercase tracking-[0.2em] text-mist mb-6">
+          QUESTION 01 / 05
+        </p>
+
+        <div class="mb-8">
+          <h3 id="quiz-q-zh" class="font-sans text-xl md:text-2xl font-medium text-ink leading-snug"></h3>
+          <p id="quiz-q-jp" class="font-jp text-xs text-mist tracking-[0.12em] mt-1.5"></p>
+        </div>
+
+        <div id="quiz-opts" class="flex flex-col border-t border-subtle"></div>
+
+        <div id="quiz-result" class="hidden pt-2">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-mist mb-3">YOUR MATCHING DRAMA</p>
+          <p id="res-pick" class="inline-block border border-ink px-2 py-0.5 text-[10px] mb-3 hidden">★ 激推し</p>
+
+          <h4 id="res-drama-zh" class="font-sans text-xl md:text-2xl font-medium text-ink leading-snug"></h4>
+          <p id="res-drama-jp" class="font-jp text-xs text-mist tracking-[0.1em] mt-1 mb-4"></p>
+
+          <p id="res-model" class="text-[11px] uppercase tracking-[0.14em] text-ink border-t border-subtle pt-4 mb-6"></p>
+
+          <div class="flex gap-3">
+            <button id="res-jump-btn" class="flex-1 bg-ink text-white py-3 text-[11px] uppercase tracking-[0.16em] hover:bg-ink/85 transition-colors">
+              前往演員檔案
+            </button>
+            <button onclick="resetQuiz()" class="flex-1 border border-ink text-ink py-3 text-[11px] uppercase tracking-[0.16em] hover:bg-gallery transition-colors">
+              重新測驗
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 頁尾 (含 IMAGE CREDITS 彈窗按鈕) ================= -->
+  <footer class="border-t border-subtle py-10 px-6 md:px-10 max-w-[1440px] mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[10px] text-mist uppercase tracking-[0.12em]">
+    <span>© 2026 MODELS ON SCREEN — 模特兒與日本BL劇代表作圖鑑</span>
+    <div class="flex items-center gap-5">
+      <button onclick="openCreditsModal()" class="underline hover:text-ink transition-colors">
+        IMAGE CREDITS / 圖片來源
+      </button>
+      <span>DESIGNED BY 張彤 (DANSAN)</span>
+    </div>
+  </footer>
+
+  <!-- ================= 圖片來源聲明彈窗 ================= -->
+  <div id="credits-modal" class="fixed inset-0 z-50 hidden bg-black/60 items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md border border-ink p-6 md:p-8 text-[11px] leading-relaxed">
+      <div class="flex items-center justify-between border-b border-ink pb-3 mb-5">
+        <span class="uppercase tracking-[0.16em] font-medium">IMAGE CREDITS / 圖片來源</span>
+        <button onclick="closeCreditsModal()" class="text-lg leading-none hover:opacity-50">×</button>
+      </div>
+      <div class="space-y-4 text-ink/85">
+        <div>
+          <p class="text-[10px] text-mist uppercase tracking-[0.12em] mb-1">MODELS / 模特兒公式照</p>
+          <p>MEN'S NON-NO 官方網站（mensnonno.jp）</p>
+        </div>
+        <div>
+          <p class="text-[10px] text-mist uppercase tracking-[0.12em] mb-1">DRAMA STILLS / 劇照與宣傳視覺</p>
+          <p>各作品官方網站及官方社群帳號（MBS、FOD、BSフジ、読売テレビ、Hulu、ABCテレビ、NBCUniversal）</p>
+        </div>
+        <div class="border-t border-subtle pt-4 text-[10px] text-mist">
+          ※ 本網站為課程作業用之非營利個人圖鑑，所有圖片版權皆歸原官方所有。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 心儀清單 (SAVED) 彈窗 ================= -->
+  <div id="saved-drawer" class="fixed inset-0 z-50 hidden bg-black/60 items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md border border-ink p-6 md:p-8">
+      <div class="flex items-center justify-between border-b border-ink pb-3 mb-5">
+        <span class="text-xs uppercase tracking-[0.16em] font-medium">SAVED / 感興趣清單</span>
+        <button onclick="closeSavedDrawer()" class="text-lg leading-none hover:opacity-50">×</button>
+      </div>
+      <div id="saved-list-body" class="space-y-3 max-h-[55vh] overflow-y-auto no-scrollbar text-xs"></div>
+    </div>
+  </div>
+
+  <!-- ================= 官方預告片彈窗 ================= -->
+  <div id="trailer-modal" class="fixed inset-0 z-50 hidden bg-black/75 items-center justify-center p-4 md:p-10">
+    <div class="bg-white w-full max-w-3xl border border-ink relative">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-subtle text-[11px] uppercase tracking-[0.14em]">
+        <span id="trailer-title">OFFICIAL TRAILER</span>
+        <button onclick="closeTrailerModal()" class="text-base leading-none hover:opacity-50">×</button>
+      </div>
+      <div id="trailer-body" class="w-full aspect-video bg-gallery flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- ================= 核心資料與互動腳本 ================= -->
+  <script>
+    const modelsData = [
+      {
+        id: 'nakagawa',
+        nameJp: '中川 大輔',
+        nameEn: 'DAISUKE NAKAGAWA',
+        filePrefix: 'nakagawa',
+        recommended: true,
+        year: '2025 / MBS',
+        dramaJp: '『ifの世界で恋がはじまる』',
+        dramaZh: '《在 if 的世界裡開始戀愛》',
+        role: '大狼 誠司（業務部王牌）',
+        cpType: '菁英同期 × 社恐技術宅｜平行世界雙向暗戀',
+        summary: '不擅交際的加納與同期王牌大狼關係疏遠，滿月之夜加納誤入兩人感情融洽的平行世界，在理想與現實間重修舊好。',
+        ytId: '4SEhypBS5Fc',
+        officialUrl: ''
+      },
+      {
+        id: 'suzuki-jin',
+        nameJp: '鈴木 仁',
+        nameEn: 'JIN SUZUKI',
+        filePrefix: 'suzuki-jin',
+        recommended: true,
+        year: '2026 / NBCUniversal',
+        dramaJp: '『お前のほうからキスしてくれよ』',
+        dramaZh: '《先從你那邊親過來吧》',
+        role: '上野（美形高冷會計）',
+        cpType: '高冷禁慾會計 × 陽光社交業務｜職場雙向單戀',
+        summary: '冷靜美形的會計上野與開朗業務王牌神田性格截然不同，卻在職場朝夕相處中暗生情愫，展開令人心癢的雙向暗戀。',
+        ytId: '',
+        officialUrl: 'https://www.nbcuni.co.jp/jcon/omakiss/'
+      },
+      {
+        id: 'toyoda',
+        nameJp: '豊田 裕大',
+        nameEn: 'YUDAI TOYODA',
+        filePrefix: 'toyoda',
+        recommended: false,
+        year: '2024–2026',
+        dramaJp: '『コスメティック・プレイラバー』',
+        dramaZh: '《美妝搭檔情人》',
+        role: '佐橋 斗真（傲嬌天才後輩）',
+        cpType: '傲嬌年下寵溺 × 認真純情前輩｜職場高糖溺愛',
+        summary: '認真純粹的專櫃前輩棗被迫與傲嬌天才後輩佐橋搭檔，兩人在美妝櫃檯並肩作戰，從互相較勁發展出高糖度溺愛戀情。',
+        ytId: 'tymxNsA8HCM',
+        officialUrl: ''
+      },
+      {
+        id: 'mizusawa',
+        nameJp: '水沢 林太郎',
+        nameEn: 'RINTARO MIZUSAWA',
+        filePrefix: 'mizusawa',
+        recommended: false,
+        year: '2022 / Hulu',
+        dramaJp: '『君のことだけ見ていたい』',
+        dramaZh: '《只想看著你》',
+        role: '永瀬 佑真',
+        cpType: '青梅竹馬同級生 × 細膩透明感｜青春治癒初戀',
+        summary: '自幼相識的高中生咲良與佑真，在盛夏蟬鳴與日常微光中確認彼此心意，描繪男子高中生青澀透明、令人揪心的純粹初戀。',
+        ytId: 'jpey9_FX4nM',
+        officialUrl: ''
+      },
+      {
+        id: 'takahashi-rio',
+        nameJp: '高橋 璃央',
+        nameEn: 'RIO TAKAHASHI',
+        filePrefix: 'takahashi-rio',
+        recommended: false,
+        year: '2026 / BSフジ・FOD',
+        dramaJp: '『営業ですから』',
+        dramaZh: '《因為是營業嘛》',
+        role: '久慈 一清（萬人迷帥哥）',
+        cpType: '腹黑深情萬人迷 × 呆萌直球｜假戲真做營業CP',
+        summary: '為吸引女生注意而裝成情侶的廉與萬人迷一清，親吻與擁抱本該只是「營業」，卻在一清突如其來的真心與獨佔欲下假戲真做。',
+        ytId: '',
+        officialUrl: 'https://fod.fujitv.co.jp/title/91ft'
+      },
+      {
+        id: 'ogata',
+        nameJp: '小方 蒼介',
+        nameEn: 'SOSUKE OGATA',
+        filePrefix: 'ogata',
+        recommended: false,
+        year: '2027 / ABCテレビ',
+        dramaJp: '『ノイジールームメイト』',
+        dramaZh: '《吵鬧室友》',
+        role: '結城 虹生（金髮神秘室友）',
+        cpType: '神秘金髮室友 × 倒楣貧窮青年｜凶宅同居奇幻',
+        summary: '剛搬家就被趕出門的旺介，被迫與金髮帥哥結城同住進月租三萬日圓的靈異公寓，在接連怪異現象中拉近彼此距離。',
+        ytId: '',
+        officialUrl: 'https://www.youtube.com/results?search_query=ノイジールームメイト+PR'
+      },
+      {
+        id: 'takahashi-hiroto',
+        nameJp: '髙橋 大翔',
+        nameEn: 'HIROTO TAKAHASHI',
+        filePrefix: 'takahashi-hiroto',
+        recommended: true,
+        year: '2025–2026 / FOD',
+        dramaJp: '『あなたを殺す旅』',
+        dramaZh: '《殺死你的旅程》',
+        role: '小田島（寡言忠誠幹部）',
+        cpType: '風流深情少主 × 忠犬寡言部下｜極道宿命救贖',
+        summary: '極道組長之子片岡與忠心部下小田島踏上逃亡之旅，在黑幫派系鬥爭與過往恩怨中，兩人交織出危殆卻深沉的極道宿命愛戀。',
+        ytId: 'l8whd1nJ41U',
+        officialUrl: ''
+      },
+      {
+        id: 'nomura',
+        nameJp: '野村 康太',
+        nameEn: 'KOUTA NOMURA',
+        filePrefix: 'nomura',
+        recommended: true,
+        year: '2024 / FOD',
+        dramaJp: '『パーフェクトプロポーズ』',
+        dramaZh: '《完美的求婚》',
+        role: '深谷 甲斐（家事萬能年下男）',
+        cpType: '料理萬能年下忠犬 × 疲憊社畜｜同居治癒系',
+        summary: '遭職場霸凌而身心俱疲的上班族浩國，與兒時曾約定結婚、如今長大成人的年下青年甲斐重逢同居，每天被美味料理與溫柔治癒。',
+        ytId: 'axNtm9HVpEw',
+        officialUrl: ''
+      },
+      {
+        id: 'shisaka',
+        nameJp: '四坂 亮翔',
+        nameEn: 'RYOTO SHISAKA',
+        filePrefix: 'shisaka',
+        recommended: true,
+        year: '2026 / 読売テレビ',
+        dramaJp: '『陽キャ集団にいる芹沢は、俺の前だと様子がおかしい』',
+        dramaZh: '《現充團體裡的芹澤，在我面前樣子很奇怪》',
+        role: '芹沢 遥人（陽光現充帥哥）',
+        cpType: '外向現充人氣王 × 鈍感天然｜反差校園純愛',
+        summary: '全校最受歡迎的陽光現充芹澤，唯獨在鈍感同學鈴木面前會露出任性又害羞的反差模樣，展開心動滿點的青春校園戀愛喜劇。',
+        ytId: 'zz4-GUHNNQQ',
+        officialUrl: ''
+      }
+    ];
+
+    const photoLabels = [
+      '01 / OFFICIAL',
+      '02 / CHARACTER',
+      '03 / STILL',
+      '04 / SNAP 01',
+      '05 / SNAP 02'
+    ];
+
+    let currentIndex = 0;
+    let currentPhotoNum = 1;
+    const savedIds = new Set();
+
+    // ================= 點擊小星星散開特效 =================
+    document.addEventListener('click', (e) => {
+      const count = 7;
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'click-star';
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const dist = 26 + Math.random() * 34;
+        const tx = Math.cos(angle) * dist;
+        const ty = Math.sin(angle) * dist;
+        const rot = (Math.random() - 0.5) * 180;
+        const size = 9 + Math.random() * 7;
+        const filled = i % 2 === 0;
+
+        star.style.left = `${e.clientX}px`;
+        star.style.top = `${e.clientY}px`;
+        star.style.setProperty('--tx', `${tx}px`);
+        star.style.setProperty('--ty', `${ty}px`);
+        star.style.setProperty('--rot', `${rot}deg`);
+        star.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" fill="${filled ? '#FFFFFF' : '#111111'}" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 800);
+      }
+    });
+
+    function getFallbackImg(label, sub) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+          <rect width="600" height="800" fill="#F4F4F4"/>
+          <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="20" letter-spacing="4" fill="#111111" fill-opacity="0.45">${label}</text>
+          <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="2" fill="#888888">${sub}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function attachSmartImg(imgEl, prefix, suffix, label) {
+      const exts = ['png', 'jpg', 'webp'];
+      let attempt = 0;
+      function tryNext() {
+        if (attempt >= exts.length) {
+          imgEl.src = getFallbackImg(label, `${prefix}-${suffix}`);
+          return;
+        }
+        const ext = exts[attempt++];
+        imgEl.onerror = tryNext;
+        imgEl.src = `images/${prefix}-${suffix}.${ext}`;
+      }
+      tryNext();
+    }
+
+    // ================= 區 01：開場 3D 水平旋轉劇照膠捲 =================
+    function renderHeroCylinder() {
+      const cylinder = document.getElementById('hero-cylinder');
+      cylinder.innerHTML = '';
+      const count = modelsData.length;
+      const radius = 330;
+
+      modelsData.forEach((m, idx) => {
+        const slide = document.createElement('div');
+        slide.className = 'hero-slide';
+        const angle = (360 / count) * idx;
+        slide.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+
+        const img = document.createElement('img');
+        attachSmartImg(img, m.filePrefix, 3, m.nameEn); // 使用 -3 劇照
+        slide.appendChild(img);
+
+        slide.onclick = () => jumpToModel(m.id);
+        cylinder.appendChild(slide);
+      });
+    }
+
+    function syncSavedUI() {
+      const count = savedIds.size;
+      document.getElementById('nav-saved-count').innerText = count;
+      document.getElementById('orbit-saved-count').innerText = count;
+      document.getElementById('grid-saved-count').innerText = count;
+
+      const m = modelsData[currentIndex];
+      const stageBtn = document.getElementById('stage-save-btn');
+      if (savedIds.has(m.id)) {
+        stageBtn.innerText = '✓ SAVED / 已感興趣';
+        stageBtn.className = 'w-full border border-ink bg-ink text-white py-2.5 text-[11px] uppercase tracking-[0.14em] mb-5 transition-colors';
+      } else {
+        stageBtn.innerText = '+ INTERESTED / 感興趣';
+        stageBtn.className = 'w-full border border-ink bg-white text-ink hover:bg-gallery py-2.5 text-[11px] uppercase tracking-[0.14em] mb-5 transition-colors';
+      }
+
+      document.querySelectorAll('.pick-model-card').forEach(card => {
+        const id = card.dataset.id;
+        card.classList.toggle('is-saved', savedIds.has(id));
+      });
+    }
+
+    function toggleSaveById(id) {
+      if (savedIds.has(id)) {
+        savedIds.delete(id);
+      } else {
+        savedIds.add(id);
+      }
+      syncSavedUI();
+    }
+
+    function toggleCurrentSave() {
+      toggleSaveById(modelsData[currentIndex].id);
+    }
+
+    // ================= 區 02：ZARA 三欄渲染 =================
+    function renderStage() {
+      const m = modelsData[currentIndex];
+
+      document.getElementById('left-drama-jp').innerText = m.dramaJp;
+      document.getElementById('left-drama-zh').innerText = m.dramaZh;
+      document.getElementById('left-summary').innerText = m.summary;
+      document.getElementById('left-role').innerText = m.role;
+      document.getElementById('left-cp').innerText = m.cpType;
+      document.getElementById('left-year').innerText = m.year;
+
+      document.getElementById('right-name-jp').innerText = m.nameJp;
+      document.getElementById('right-name-en').innerText = m.nameEn;
+      document.getElementById('right-pick-badge').classList.toggle('hidden', !m.recommended);
+      document.getElementById('stage-index-label').innerText = `NO. ${String(currentIndex + 1).padStart(2, '0')} / 09`;
+
+      const indexList = document.getElementById('model-index-list');
+      indexList.innerHTML = '';
+      modelsData.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `model-index-btn ${idx === currentIndex ? 'active' : ''}`;
+        btn.innerHTML = `
+          <span>${String(idx + 1).padStart(2, '0')} &nbsp; ${item.nameJp}</span>
+          <span class="text-[10px]">${item.recommended ? '★ 激推し' : ''}</span>
+        `;
+        btn.onclick = () => {
+          currentIndex = idx;
+          currentPhotoNum = 1;
+          renderStage();
+        };
+        indexList.appendChild(btn);
+      });
+
+      const thumbsBox = document.getElementById('vertical-thumbs');
+      thumbsBox.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        const t = document.createElement('button');
+        t.className = `thumb-btn ${i === currentPhotoNum ? 'active' : ''}`;
+        const img = document.createElement('img');
+        img.className = 'w-full h-full object-cover object-top';
+        attachSmartImg(img, m.filePrefix, i, `0${i}`);
+        t.appendChild(img);
+        t.onclick = () => {
+          currentPhotoNum = i;
+          updateStagePhoto(m);
+        };
+        thumbsBox.appendChild(t);
+      }
+
+      updateStagePhoto(m);
+      syncSavedUI();
+    }
+
+    function updateStagePhoto(m) {
+      const stage = document.getElementById('stage-media');
+      const frontImg = document.getElementById('stage-front-img');
+      attachSmartImg(frontImg, m.filePrefix, currentPhotoNum, m.nameEn);
+      document.getElementById('stage-photo-label').innerText = photoLabels[currentPhotoNum - 1];
+      stage.classList.toggle('cover-mode', currentPhotoNum !== 1);
+
+      document.querySelectorAll('.thumb-btn').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === currentPhotoNum);
+      });
+    }
+
+    function prevModel() {
+      currentIndex = (currentIndex - 1 + modelsData.length) % modelsData.length;
+      currentPhotoNum = 1;
+      renderStage();
+    }
+
+    function nextModel() {
+      currentIndex = (currentIndex + 1) % modelsData.length;
+      currentPhotoNum = 1;
+      renderStage();
+    }
+
+    // ================= 區 03：環形旋轉畫廊 (★ 激推し 5 部去背新圖 -orbit) =================
+    function renderOrbitGallery() {
+      const ring = document.getElementById('orbit-ring');
+      ring.innerHTML = '';
+      const picks = modelsData.filter(m => m.recommended);
+      const radius = 205;
+
+      picks.forEach((m, idx) => {
+        const angle = (idx / picks.length) * Math.PI * 2 - Math.PI / 2;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'orbit-item-wrap';
+        wrap.style.transform = `translate(${x}px, ${y}px)`;
+
+        const card = document.createElement('div');
+        card.className = 'orbit-card';
+        const img = document.createElement('img');
+        attachSmartImg(img, m.filePrefix, 'orbit', m.nameEn);
+        card.appendChild(img);
+
+        card.onmouseenter = () => {
+          document.getElementById('orbit-hover-info').innerHTML = `
+            <p class="text-[10px] text-mist uppercase tracking-[0.14em]">★ 激推し &nbsp;/&nbsp; ${m.nameJp} (${m.year})</p>
+            <p class="font-jp text-xs font-medium text-ink mt-0.5">${m.dramaZh} ${m.dramaJp}</p>
+          `;
+        };
+
+        card.onclick = () => jumpToModel(m.id);
+
+        wrap.appendChild(card);
+        ring.appendChild(wrap);
+      });
+    }
+
+    // ================= 區 04：方格紙畫布 (點選有興趣的模特兒) =================
+    function renderPickCanvas() {
+      const canvas = document.getElementById('pick-models-canvas');
+      canvas.innerHTML = '';
+
+      modelsData.forEach((m, idx) => {
+        const card = document.createElement('div');
+        card.className = `pick-model-card ${idx % 2 === 1 ? 'md:translate-y-6' : ''}`;
+        card.dataset.id = m.id;
+        card.onclick = () => toggleSaveById(m.id);
+
+        card.innerHTML = `
+          <div class="pick-figure">
+            <img id="pick-img-${m.id}" alt="${m.nameJp}">
+            <div class="pick-base"></div>
+          </div>
+          <div class="mt-4 text-center">
+            <p class="font-jp text-xs font-medium text-ink">${m.nameJp}</p>
+            <p class="text-[9px] text-mist uppercase tracking-[0.14em] mt-0.5">${m.recommended ? '★ 激推し' : m.nameEn}</p>
+          </div>
+        `;
+
+        canvas.appendChild(card);
+        attachSmartImg(document.getElementById(`pick-img-${m.id}`), m.filePrefix, 1, m.nameEn);
+      });
+    }
+
+    // ================= 圖片來源彈窗 =================
+    function openCreditsModal() {
+      const modal = document.getElementById('credits-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCreditsModal() {
+      const modal = document.getElementById('credits-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('credits-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'credits-modal') closeCreditsModal();
+    });
+
+    // ================= 心儀清單彈窗 =================
+    function openSavedDrawer() {
+      const body = document.getElementById('saved-list-body');
+      body.innerHTML = '';
+      if (savedIds.size === 0) {
+        body.innerHTML = '<p class="text-mist py-6 text-center">目前尚未選擇感興趣的模特兒</p>';
+      } else {
+        savedIds.forEach(id => {
+          const m = modelsData.find(x => x.id === id);
+          if (!m) return;
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between border-b border-subtle pb-3';
+          row.innerHTML = `
+            <div class="cursor-pointer" onclick="jumpToModel('${m.id}')">
+              <p class="font-jp font-medium text-ink">${m.nameJp} ${m.recommended ? '★' : ''}</p>
+              <p class="text-[10px] text-mist">${m.dramaZh}</p>
+            </div>
+            <button onclick="toggleSaveById('${m.id}'); openSavedDrawer();" class="text-[10px] text-mist hover:text-ink underline">移除</button>
+          `;
+          body.appendChild(row);
+        });
+      }
+      const drawer = document.getElementById('saved-drawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeSavedDrawer() {
+      const drawer = document.getElementById('saved-drawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function jumpToModel(id) {
+      closeSavedDrawer();
+      currentIndex = modelsData.findIndex(x => x.id === id);
+      currentPhotoNum = 1;
+      renderStage();
+      document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('saved-drawer').addEventListener('click', (e) => {
+      if (e.target.id === 'saved-drawer') closeSavedDrawer();
+    });
+
+    // ================= 區 05：5 題極簡 CP 類型診斷測驗 =================
+    const quizQs = [
+      {
+        zh: '理想的關係距離是？',
+        jp: '理想の距離感は？',
+        opts: [
+          { zh: '職場與同居的日常陪伴', jp: '職場・同居の日常', m: 'nomura' },
+          { zh: '校園與青春的酸甜距離', jp: '青春・学園の距離', m: 'shisaka' },
+          { zh: '奇幻或生死的宿命羈絆', jp: '非日常・宿命の絆', m: 'takahashi-hiroto' }
+        ]
+      },
+      {
+        zh: '最心動的劇集氛圍？',
+        jp: '心惹かれる雰囲気は？',
+        opts: [
+          { zh: '安靜細膩的透明感', jp: '静かで透明感', m: 'mizusawa' },
+          { zh: '高糖度、被溫柔治癒', jp: '甘くて癒される', m: 'toyoda' },
+          { zh: '帶點緊張感的大人戀愛', jp: '緊張感・大人', m: 'suzuki-jin' }
+        ]
+      },
+      {
+        zh: '偏好的互動張力？',
+        jp: '攻め・受けの好みは？',
+        opts: [
+          { zh: '強勢年下 × 溫柔年上', jp: '年下 × 年上', m: 'toyoda' },
+          { zh: '表面高冷 × 陽光直球', jp: 'クール × 陽キャ', m: 'shisaka' },
+          { zh: '忠犬部下 × 深情少主', jp: '忠犬 × 少主', m: 'takahashi-hiroto' }
+        ]
+      },
+      {
+        zh: '喜歡的戀愛開始方式？',
+        jp: '恋の始まり方は？',
+        opts: [
+          { zh: '平行世界的偶然重逢', jp: '偶然・パラレル', m: 'nakagawa' },
+          { zh: '假戲真做的營業互動', jp: '嘘から始まる営業', m: 'takahashi-rio' },
+          { zh: '怪異凶宅的意外同居', jp: '同居ハプニング', m: 'ogata' }
+        ]
+      },
+      {
+        zh: '今晚想用哪種心情看劇？',
+        jp: '今夜の気分は？',
+        opts: [
+          { zh: '想瘋狂心動、姨母笑', jp: 'キュンとしたい', m: 'suzuki-jin' },
+          { zh: '想被美味與溫柔治癒', jp: '癒されたい', m: 'nomura' },
+          { zh: '想完全沉浸在故事裡', jp: '物語に没入したい', m: 'nakagawa' }
+        ]
+      }
+    ];
+
+    let qIdx = 0;
+    let qMatchId = 'nakagawa';
+
+    function renderQuiz() {
+      const q = quizQs[qIdx];
+      document.getElementById('quiz-step').innerText = `QUESTION 0${qIdx + 1} / 05`;
+      document.getElementById('quiz-q-zh').innerText = q.zh;
+      document.getElementById('quiz-q-jp').innerText = q.jp;
+
+      const box = document.getElementById('quiz-opts');
+      box.innerHTML = '';
+      q.opts.forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'w-full text-left py-4 border-b border-subtle hover:pl-2 transition-all group';
+        b.innerHTML = `
+          <span class="block font-sans text-sm md:text-base text-ink group-hover:font-medium">${o.zh}</span>
+          <span class="block font-jp text-[10px] text-mist tracking-[0.12em] mt-0.5">${o.jp}</span>
+        `;
+        b.onclick = () => {
+          qMatchId = o.m;
+          if (qIdx < quizQs.length - 1) {
+            qIdx++;
+            renderQuiz();
+          } else {
+            showMatch();
+          }
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function showMatch() {
+      const m = modelsData.find(x => x.id === qMatchId) || modelsData[0];
+      document.getElementById('quiz-step').classList.add('hidden');
+      document.getElementById('quiz-q-zh').classList.add('hidden');
+      document.getElementById('quiz-q-jp').classList.add('hidden');
+      document.getElementById('quiz-opts').classList.add('hidden');
+
+      const r = document.getElementById('quiz-result');
+      r.classList.remove('hidden');
+      document.getElementById('res-pick').classList.toggle('hidden', !m.recommended);
+      document.getElementById('res-drama-zh').innerText = m.dramaZh;
+      document.getElementById('res-drama-jp').innerText = m.dramaJp;
+      document.getElementById('res-model').innerText = `${m.nameJp} / ${m.nameEn} (${m.year})`;
+      document.getElementById('res-jump-btn').onclick = () => jumpToModel(m.id);
+    }
+
+    function resetQuiz() {
+      qIdx = 0;
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-step').classList.remove('hidden');
+      document.getElementById('quiz-q-zh').classList.remove('hidden');
+      document.getElementById('quiz-q-jp').classList.remove('hidden');
+      document.getElementById('quiz-opts').classList.remove('hidden');
+      renderQuiz();
+    }
+
+    // ================= 預告彈窗 =================
+    function openTrailerModal() {
+      const m = modelsData[currentIndex];
+      document.getElementById('trailer-title').innerText = `${m.nameJp} — ${m.dramaJp}`;
+      const body = document.getElementById('trailer-body');
+      if (m.ytId) {
+        body.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${m.ytId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        body.innerHTML = `
+          <div class="text-center p-8">
+            <p class="text-[11px] text-mist uppercase tracking-[0.14em] mb-4">OFFICIAL LINK AVAILABLE</p>
+            <a href="${m.officialUrl}" target="_blank" class="border border-ink px-6 py-2.5 text-[11px] uppercase tracking-[0.15em] hover:bg-ink hover:text-white transition-colors">
+              前往官方預告 / 網站 ↗
+            </a>
+          </div>`;
+      }
+      const modal = document.getElementById('trailer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTrailerModal() {
+      const modal = document.getElementById('trailer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('trailer-body').innerHTML = '';
+    }
+
+    document.getElementById('trailer-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'trailer-modal') closeTrailerModal();
+    });
+
+    // 初始化
+    renderHeroCylinder();
+    renderStage();
+    renderOrbitGallery();
+    renderPickCanvas();
+    renderQuiz();
+  </script>
+</body>
+</html>
